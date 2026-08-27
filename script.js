@@ -191,14 +191,14 @@
       if (!ad || !telefon) { document.getElementById(ad ? "telefon" : "ad").focus(); return; }
       var hizmet = val("hizmet"), tarih = val("tarih"), mesaj = val("mesaj");
       var lines = [
-        "Merhaba, Pannora Deluxe Bolu'dan randevu talebim var.",
+        "Merhaba, Duende Beauty Center'dan randevu talebim var.",
         "Ad Soyad: " + ad,
         "Telefon: " + telefon
       ];
       if (hizmet) lines.push("İlgilendiğim Hizmet: " + hizmet);
       if (tarih) lines.push("Tercih Edilen Tarih: " + tarih);
       if (mesaj) lines.push("Not: " + mesaj);
-      window.open("https://wa.me/905348822090?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      window.open("https://wa.me/905431256409?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
       if (successBox) successBox.classList.add("show");
       form.reset();
     });
