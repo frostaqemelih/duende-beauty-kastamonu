@@ -159,6 +159,7 @@
     var hasPlus = /\+/.test(el.textContent);
     var dur = 1100, start = null;
     function fmt(n) { try { return Math.round(n).toLocaleString("tr-TR"); } catch (e) { return String(Math.round(n)); } }
+    function finalVal() { return fmt(target) + (hasPlus ? "+" : ""); }
     function step(ts) {
       if (start === null) start = ts;
       var p = Math.min((ts - start) / dur, 1);
@@ -166,6 +167,8 @@
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
+    /* Sağlamlık: rAF önizleme panelinde takılırsa nihai değeri garanti et */
+    window.setTimeout(function () { if (el.textContent !== finalVal()) el.textContent = finalVal(); }, dur + 400);
   }
   if (counters.length && "IntersectionObserver" in window && !reduceMotion) {
     var cio = new IntersectionObserver(function (entries) {
